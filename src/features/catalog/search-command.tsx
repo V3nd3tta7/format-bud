@@ -135,7 +135,7 @@ export function SearchField({
         }}
       />
       <kbd className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded border bg-muted px-1.5 font-sans text-[10px] text-muted-foreground xl:inline-block">
-        ⌘K
+        Ctrl/⌘ K
       </kbd>
     </div>
   )

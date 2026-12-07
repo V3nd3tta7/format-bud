@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -13,6 +13,12 @@ import { PHONE_DISPLAY, PHONE_TEL } from "@/data/site"
 
 export function Hero() {
   const [copyStatus, setCopyStatus] = useState("")
+
+  useEffect(() => {
+    if (!copyStatus) return
+    const timeoutId = window.setTimeout(() => setCopyStatus(""), 3000)
+    return () => window.clearTimeout(timeoutId)
+  }, [copyStatus])
 
   const copyPhoneNumber = async () => {
     try {

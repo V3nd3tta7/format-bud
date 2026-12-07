@@ -1,8 +1,4 @@
 import { useEffect, useRef } from "react"
-import { gsap } from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-
-gsap.registerPlugin(ScrollTrigger)
 
 export function useHomeMotion() {
   const rootRef = useRef<HTMLDivElement>(null)
@@ -13,59 +9,81 @@ export function useHomeMotion() {
       return
     }
 
-    const context = gsap.context(() => {
-      const intro = gsap.timeline({ defaults: { ease: "power2.out" } })
-      intro
-        .fromTo(
-          "[data-hero-reveal]",
-          { autoAlpha: 0, y: 18 },
-          { autoAlpha: 1, y: 0, duration: 0.46, stagger: 0.07 }
-        )
-        .fromTo(
-          "[data-hero-image]",
-          { autoAlpha: 0, y: 12 },
-          { autoAlpha: 1, y: 0, duration: 0.52 },
-          "-=0.16"
-        )
+    let revertContext: (() => void) | undefined
+    let cancelled = false
 
-      const categoryTiles = gsap.utils.toArray<HTMLElement>(
-        "[data-category-tile]"
-      )
-      if (categoryTiles.length) {
-        gsap.from(categoryTiles, {
-          autoAlpha: 0,
-          y: 14,
-          duration: 0.38,
-          stagger: 0.045,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: "[data-category-grid]",
-            start: "top 84%",
-            once: true,
-          },
-        })
-      }
+    const setupMotion = async () => {
+      const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ])
+      if (cancelled) return
 
-      if (window.matchMedia("(min-width: 1024px)").matches) {
-        const heroPhoto = root.querySelector<HTMLElement>(
-          "[data-hero-image] img"
+      gsap.registerPlugin(ScrollTrigger)
+      const context = gsap.context(() => {
+        const intro = gsap.timeline({ defaults: { ease: "power2.out" } })
+        intro
+          .fromTo(
+            "[data-hero-reveal]",
+            { autoAlpha: 1, y: 8 },
+            { autoAlpha: 1, y: 0, duration: 0.46, stagger: 0.07 }
+          )
+          .fromTo(
+            "[data-hero-image]",
+            { autoAlpha: 1, y: 8 },
+            { autoAlpha: 1, y: 0, duration: 0.52 },
+            "-=0.16"
+          )
+
+        const categoryTiles = gsap.utils.toArray<HTMLElement>(
+          "[data-category-tile]"
         )
-        if (heroPhoto) {
-          gsap.to(heroPhoto, {
-            yPercent: 6,
-            ease: "none",
-            scrollTrigger: {
-              trigger: "[data-home-hero]",
-              start: "top top",
-              end: "bottom top",
-              scrub: 0.6,
-            },
-          })
+        if (categoryTiles.length) {
+          gsap.fromTo(
+            categoryTiles,
+            { autoAlpha: 1, y: 8 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.38,
+              stagger: 0.045,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: "[data-category-grid]",
+                start: "top 84%",
+                once: true,
+              },
+            }
+          )
         }
-      }
-    }, root)
 
-    return () => context.revert()
+        if (window.matchMedia("(min-width: 1024px)").matches) {
+          const heroPhoto = root.querySelector<HTMLElement>(
+            "[data-hero-image] img"
+          )
+          if (heroPhoto) {
+            gsap.to(heroPhoto, {
+              yPercent: 6,
+              ease: "none",
+              scrollTrigger: {
+                trigger: "[data-home-hero]",
+                start: "top top",
+                end: "bottom top",
+                scrub: 0.6,
+              },
+            })
+          }
+        }
+      }, root)
+      revertContext = () => context.revert()
+    }
+
+    void setupMotion()
+
+    return () => {
+      cancelled = true
+      revertContext?.()
+    }
   }, [])
 
   return rootRef

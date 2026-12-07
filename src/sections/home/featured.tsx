@@ -153,6 +153,7 @@ function FilterGroups({
   const packaging = [
     ...new Set(featuredProducts.map((product) => product.packaging).filter(Boolean)),
   ] as string[]
+  const hasUnknownPrice = featuredProducts.some((product) => product.price == null)
 
   return (
     <Accordion
@@ -187,20 +188,24 @@ function FilterGroups({
         ))}
       </AccordionItem>
       <AccordionItem value="price" title="Ціна">
-        <FilterOption
-          label="Ціну вказано"
-          checked={filters.price.includes("known")}
-          onChange={() =>
-            setFilters({ ...filters, price: toggleValue(filters.price, "known") })
-          }
-        />
-        <FilterOption
-          label="Уточнити ціну"
-          checked={filters.price.includes("unknown")}
-          onChange={() =>
-            setFilters({ ...filters, price: toggleValue(filters.price, "unknown") })
-          }
-        />
+        {featuredProducts.some((product) => product.price != null) && (
+          <FilterOption
+            label="Ціну вказано"
+            checked={filters.price.includes("known")}
+            onChange={() =>
+              setFilters({ ...filters, price: toggleValue(filters.price, "known") })
+            }
+          />
+        )}
+        {hasUnknownPrice && (
+          <FilterOption
+            label="Уточнити ціну"
+            checked={filters.price.includes("unknown")}
+            onChange={() =>
+              setFilters({ ...filters, price: toggleValue(filters.price, "unknown") })
+            }
+          />
+        )}
       </AccordionItem>
     </Accordion>
   )
