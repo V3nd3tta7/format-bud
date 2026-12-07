@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+@theme {
+  --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-accent: "Cormorant Garamond", Georgia, serif;
+
+  --color-sand: #f4f1eb;
+  --color-graphite: #20211f;
+  --color-line: #d9d4ca;
+  --color-brand: #ef561a;
+  --color-brand-deep: #ba3d0c;
+  --color-brand-tint: #f7e3d8;
+  --color-concrete: #eeeae2;
+  --spacing-section: clamp(3.5rem, 7vw, 6.5rem);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #f4f1eb;
+  --foreground: #20211f;
+  --card: #fbf9f5;
+  --card-foreground: #20211f;
+  --popover: #fbf9f5;
+  --popover-foreground: #20211f;
+  --primary: #ba3d0c;
+  --primary-foreground: #ffffff;
+  --secondary: #eae5db;
+  --secondary-foreground: #20211f;
+  --muted: #eae5db;
+  --muted-foreground: #5d5b55;
+  --accent: #eae5db;
+  --accent-foreground: #20211f;
+  --destructive: #b3261e;
+  --border: #d9d4ca;
+  --input: #d9d4ca;
+  --ring: #ef561a;
+  --section-gutter: clamp(1rem, 4vw, 2rem);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
